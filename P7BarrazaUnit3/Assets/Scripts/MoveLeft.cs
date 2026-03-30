@@ -19,7 +19,14 @@ public class MoveLeft : MonoBehaviour
     {
         if (playerControllerScript.gameover == false)
         {
-            transform.Translate(-Vector3.left * Time.deltaTime * speed);
+            if (gameObject.CompareTag("Background"))
+            {
+                transform.Translate(Vector3.left * Time.deltaTime * speed);
+            }
+            if (gameObject.CompareTag("Obstacle"))
+            {
+                transform.Translate(-Vector3.left * Time.deltaTime * speed);
+            }
         }
         if (transform.position.x > leftbounds && gameObject.CompareTag("Obstacle"))
         {
