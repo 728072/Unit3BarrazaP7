@@ -8,7 +8,7 @@ public class MoveLeft : MonoBehaviour
 
     private float speed = 15f;
     private PlayerController playerControllerScript;
-    private float leftbounds = 30;
+    private float leftbounds = -20;
     void Start()
     {
         playerControllerScript = GameObject.Find("Player").GetComponent<PlayerController>();
@@ -25,10 +25,10 @@ public class MoveLeft : MonoBehaviour
             }
             if (gameObject.CompareTag("Obstacle"))
             {
-                transform.Translate(-Vector3.left * Time.deltaTime * speed);
+                transform.Translate(Vector3.left * Time.deltaTime * speed);
             }
         }
-        if (transform.position.x > leftbounds && gameObject.CompareTag("Obstacle"))
+        if (transform.position.x < leftbounds && gameObject.CompareTag("Obstacle"))
         {
             Destroy(gameObject);
         }

@@ -5,11 +5,11 @@ public class SpawnManager : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
 
     public GameObject obstaclePrefab;
-    private Vector3 spawnPos = new Vector3(-10, 0, 0);
+    private Vector3 spawnPos = new Vector3(55, 0, 0);
     private PlayerController playerControllerScript;
 
     public float startDelay = 2;
-    public float repeatRate = 2;
+    public float repeatRate = 3;
     void Start()
     {
         InvokeRepeating("SpawnObstacle", startDelay, repeatRate);
